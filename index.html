@@ -3109,7 +3109,30 @@ header nav.active {
     padding: 5px 0;
   }
 }
+/* ONE LINE MOBILE MENU */
+@media (max-width: 700px) {
+  header {
+    flex-wrap: wrap !important;
+  }
 
+  .nav-menu {
+    position: static !important;
+    width: 100% !important;
+    flex-direction: row !important;
+    justify-content: space-between;
+    align-items: center;
+    gap: 5px !important;
+    padding: 10px 0 !important;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .nav-menu a {
+    font-size: 11px !important;
+    padding: 5px 3px !important;
+    flex-shrink: 0;
+  }
+    }
 </style>
   
 </head>
