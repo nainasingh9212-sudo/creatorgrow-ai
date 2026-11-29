@@ -3011,6 +3011,34 @@ header:active {
     display: block !important;
   }
 }
+  @media (max-width: 700px) {
+  header {
+    position: sticky;
+  }
+
+  .nav-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #171638;
+    padding: 20px;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 9999;
+  }
+
+  .nav-menu.active {
+    display: flex !important;
+  }
+
+  .nav-menu a {
+    display: block;
+    margin: 0 !important;
+    padding: 8px;
+  }
+  }
   /* ===== MOBILE HEADER ALIGNMENT ===== */
 @media (max-width: 700px) {
   header {
