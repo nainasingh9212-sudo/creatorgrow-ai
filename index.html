@@ -4170,6 +4170,31 @@ results.innerHTML = "<h3>✨ Your YouTube Hashtags</h3>" +
 <p><a href="mailto:nainasingh9212@gmail.com">nainasingh9212@gmail.com</a></p>
       
     </section>
+  
+<!-- LIVE YOUTUBE CHANNEL ANALYZER -->
+<section class="section" id="channel-analyzer">
+
+  <div class="tag">✦ CREATORGROW AI</div>
+
+  <h2>Live Channel Analyzer</h2>
+  <p class="sub">Check your real YouTube channel statistics.</p>
+
+  <div class="card">
+    <input
+      type="text"
+      id="channelHandle"
+      placeholder="Enter YouTube handle (e.g. @YourChannel)"
+    >
+
+    <button onclick="analyzeChannel()">
+      🔍 Analyze Channel
+    </button>
+
+    <div id="channelResults"></div>
+  </div>
+
+</section>
+  
   <!-- ANALYTICS PAGE -->
 <section class="section" id="analytics">
 
@@ -4346,7 +4371,7 @@ const toolIds = [
 ];
 
 const pageIds = ["about", "contact", "privacy", "terms"];
-const newPageIds = ["analytics", "tips", "help"];
+const newPageIds = ["analytics", "tips", "help", "channel-analyzer"];
 
 const sections = Array.from(
   document.querySelectorAll("main > section")
