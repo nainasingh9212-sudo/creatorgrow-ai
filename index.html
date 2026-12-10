@@ -4504,13 +4504,37 @@ selectableSections.forEach(section => {
       throw new Error(data.error || "Channel not found");
     }
 
-   
+   const subscribers = Number(data.channel.subscribers) || 0;
+const views = Number(data.channel.views) || 0;
+const videos = Number(data.channel.videos) || 0;
+
+const growthTips = [];
+
+if (subscribers < 100) {
+  growthTips.push("Share your videos regularly to reach more viewers.");
+}
+
+if (videos < 10) {
+  growthTips.push("Upload more quality videos consistently.");
+}
+
+if (views < 5000) {
+  growthTips.push("Use attractive thumbnails and searchable video titles.");
+}
+
+if (growthTips.length === 0) {
+  growthTips.push("Keep creating quality content and engaging with your audience.");
+    }
     results.innerHTML = `
       <h3>✨ Channel Results</h3>
       <p><strong>Channel:</strong> ${data.channel.title || "N/A"}</p>
       <p><strong>Subscribers:</strong> ${data.channel.subscribers ?? "N/A"}</p>
       <p><strong>Total Views:</strong> ${data.channel.views ?? "N/A"}</p>
       <p><strong>Total Videos:</strong> ${data.channel.videos ?? "N/A"}</p>
+            <h3>🚀 Growth Suggestions</h3>
+      <ul>
+        ${growthTips.map(tip => "<li>" + tip + "</li>").join("")}
+      </ul>
     `;
   } catch (error) {
     results.innerHTML = "<p>❌ " + error.message + "</p>";
