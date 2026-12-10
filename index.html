@@ -4479,6 +4479,8 @@ selectableSections.forEach(section => {
       <p><strong>Total Views:</strong> ${data.channel.views}</p>
       <p><strong>Total Videos:</strong> ${data.channel.videos}</p>
     `;
+    } catch (error) {
+    results.innerHTML = "<p>❌ " + error.message + "</p>";
   }
     }
   </script>
