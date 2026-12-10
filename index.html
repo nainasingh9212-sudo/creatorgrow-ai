@@ -4288,7 +4288,7 @@ results.innerHTML = "<h3>✨ Your YouTube Hashtags</h3>" +
       <span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
     </div>
 
-    <p style="margin-top:18px;">✨ Sample weekly growth visualization</p>
+    <p style="margin-top:18px;"><p>✨ Sample weekly growth visualization</p>
   </div>
   
 
@@ -4524,6 +4524,17 @@ if (views < 5000) {
 
 if (growthTips.length === 0) {
   growthTips.push("Keep creating quality content and engaging with your audience.");
+    }
+    
+    const dashboardViews = document.getElementById("dashboardViews");
+const dashboardSubscribers = document.getElementById("dashboardSubscribers");
+
+if (dashboardViews) {
+  dashboardViews.textContent = views.toLocaleString("en-US");
+}
+
+if (dashboardSubscribers) {
+  dashboardSubscribers.textContent = subscribers.toLocaleString("en-US");
     }
     results.innerHTML = `
       <h3>✨ Channel Results</h3>
