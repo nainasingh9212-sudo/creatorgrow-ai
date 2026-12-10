@@ -4448,6 +4448,41 @@ selectableSections.forEach(section => {
     function toggleMenu() {
   document.getElementById("mobileMenu").classList.toggle("active");
     }
+    async function analyzeChannel() {
+  const handle = document.getElementById("channelHandle").value.trim();
+  const results = document.getElementById("channelResults");
+
+  if (!handle) {
+    results.innerHTML = "<p>Please enter a YouTube channel handle!</p>";
+    return;
+  }
+
+  results.innerHTML = "<p>🔄 Loading channel data...</p>";
+
+  try {
+    const response = await fetch(
+      "https://creatorgrow-api.nainasingh9212.workers.dev/api/channel?handle=" +
+      encodeURIComponent(handle)
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.error || "Channel not found");
+    }
+
+    results.innerHTML = `
+      <h3>✨ Channel Results</h3>
+      <p><strong>Channel:</strong> ${data.title}</p>
+      <p><strong>Subscribers:</strong> ${data.subscribers}</p>
+      <p><strong>Total Views:</strong> ${data.views}</p>
+      <p><strong>Total Videos:</strong> ${data.videos}</p>
+    `;
+
+  } catch (error) {
+    results.innerHTML = "<p>❌ " + error.message + "</p>";
+  }
+    }
   </script>
 </body>
 </html>
