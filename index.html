@@ -4472,16 +4472,18 @@ selectableSections.forEach(section => {
       throw new Error(data.error || "Channel not found");
     }
 
+   
     results.innerHTML = `
       <h3>✨ Channel Results</h3>
-      <p><strong>Channel:</strong> ${data.channel.title}</p>
-      <p><strong>Subscribers:</strong> ${data.channel.subscribers}</p>
-      <p><strong>Total Views:</strong> ${data.channel.views}</p>
-      <p><strong>Total Videos:</strong> ${data.channel.videos}</p>
+      <p><strong>Channel:</strong> ${data.channel.title || "N/A"}</p>
+      <p><strong>Subscribers:</strong> ${data.channel.subscribers ?? "N/A"}</p>
+      <p><strong>Total Views:</strong> ${data.channel.views ?? "N/A"}</p>
+      <p><strong>Total Videos:</strong> ${data.channel.videos ?? "N/A"}</p>
     `;
-    } catch (error) {
+  } catch (error) {
     results.innerHTML = "<p>❌ " + error.message + "</p>";
-  }
+    }
+      
     }
   </script>
 </body>
