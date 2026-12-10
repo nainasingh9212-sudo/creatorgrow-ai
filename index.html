@@ -4474,14 +4474,11 @@ selectableSections.forEach(section => {
 
     results.innerHTML = `
       <h3>✨ Channel Results</h3>
-      <p><strong>Channel:</strong> ${data.title}</p>
-      <p><strong>Subscribers:</strong> ${data.subscribers}</p>
-      <p><strong>Total Views:</strong> ${data.views}</p>
-      <p><strong>Total Videos:</strong> ${data.videos}</p>
+      <p><strong>Channel:</strong> ${data.channel.title}</p>
+      <p><strong>Subscribers:</strong> ${data.channel.subscribers}</p>
+      <p><strong>Total Views:</strong> ${data.channel.views}</p>
+      <p><strong>Total Videos:</strong> ${data.channel.videos}</p>
     `;
-
-  } catch (error) {
-    results.innerHTML = "<p>❌ " + error.message + "</p>";
   }
     }
   </script>
